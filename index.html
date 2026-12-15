@@ -64,7 +64,7 @@ footer{text-align:center;padding:25px;color:#68718a}
   <h2>🔊 Dengar dan sebut</h2>
   <p>Pilih perkataan. Tekan butang “Dengar” dan ikut sebutan yang didengar.</p>
   <div id="soundWords" class="grid"></div>
-  <p class="small">Audio menggunakan suara sintesis pada peranti. Sebutan mungkin berbeza mengikut pelayar dan tetapan suara.</p>
+  <p class="small">Laman ini akan memilih suara Bahasa Melayu jika suara tersebut tersedia pada peranti. Jika tiada, suara lalai peranti akan digunakan. Sebutan mungkin berbeza mengikut peranti dan pelayar.</p>
 </section>
 <section id="baca" class="panel">
   <h2>📖 Jom membaca</h2>
@@ -107,7 +107,33 @@ footer{text-align:center;padding:25px;color:#68718a}
 <footer>Jom Kenali Diftong! · Kit pembelajaran digital</footer>
 <script>
 function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
-function speak(text){if(!('speechSynthesis' in window)){alert('Audio sintesis tidak disokong oleh pelayar ini.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='ms-MY';u.rate=.82;speechSynthesis.speak(u)}
+
+/* Pilih suara Bahasa Melayu yang tersedia pada peranti. */
+let suaraMelayu = null;
+function pilihSuaraMelayu(){
+  if(!('speechSynthesis' in window)) return;
+  const senaraiSuara = window.speechSynthesis.getVoices();
+  suaraMelayu = senaraiSuara.find(v => /^ms(-|_)/i.test(v.lang))
+             || senaraiSuara.find(v => /malay|melayu/i.test(v.name));
+}
+if('speechSynthesis' in window){
+  pilihSuaraMelayu();
+  window.speechSynthesis.addEventListener('voiceschanged', pilihSuaraMelayu);
+}
+function speak(teks){
+  if(!('speechSynthesis' in window)){
+    alert('Audio sintesis tidak disokong oleh pelayar ini.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const pertuturan = new SpeechSynthesisUtterance(teks);
+  pertuturan.lang = 'ms-MY';
+  pertuturan.rate = 0.78;
+  pertuturan.pitch = 1;
+  if(suaraMelayu) pertuturan.voice = suaraMelayu;
+  window.speechSynthesis.speak(pertuturan);
+}
+
 const words=['pandai','sungai','pantai','kedai','petai','pisau','pulau','hijau','kerbau','harimau','amboi','dodoi','sepoi','kaloi','boikot'];
 document.getElementById('soundWords').innerHTML=words.map(w=>`<div class="tile"><div class="word">${w}</div><button onclick="speak('${w}')">🔊 Dengar</button></div>`).join('');
 function checkWriting(){let vals=[a1.value.trim().toLowerCase(),a2.value.trim().toLowerCase(),a3.value.trim().toLowerCase()];let ok=[vals[0]==='pandai',vals[1]==='pisau',vals[2]==='amboi'].filter(Boolean).length;document.getElementById('writeFeedback').textContent=`${ok}/3 jawapan betul. ${ok===3?'Syabas! Semua jawapan tepat.':'Teruskan mencuba dengan bimbingan guru.'}`}
