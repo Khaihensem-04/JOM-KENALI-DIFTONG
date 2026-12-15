@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jom Kenali Diftong!</title>
+<style>
+:root{--navy:#24345b;--purple:#7057c8;--pink:#ffe2ec;--yellow:#fff1b8;--mint:#dff7ed;--ink:#24304a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f7f6ff;color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#7057c8,#967be5);color:white;padding:30px 18px;text-align:center}
+header h1{font-size:clamp(2rem,6vw,3.3rem);margin:0}header p{margin:8px auto 0;max-width:650px}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px;background:white;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #24345b14}
+button,.navbtn{border:0;border-radius:14px;padding:11px 15px;background:#eee9ff;color:#3d2b82;font-weight:700;cursor:pointer;font-size:1rem}
+button:hover,.navbtn:hover{filter:brightness(.96)}button:focus-visible,a:focus-visible{outline:3px solid #ffad33;outline-offset:3px}
+main{max-width:920px;margin:22px auto;padding:0 15px}.panel{display:none;background:white;border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 7px 24px #24345b12;margin-bottom:18px}.panel.active{display:block}
+h2{color:#513caa;margin-top:0}.intro{background:var(--yellow);border-radius:18px;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0}
+.tile{border-radius:18px;padding:18px;background:var(--mint);text-align:center}.tile:nth-child(2){background:var(--pink)}.tile:nth-child(3){background:#e8e4ff}
+.big{font-size:2.3rem;font-weight:850;color:#513caa}.word{font-size:1.25rem;font-weight:750}
+.card{border:2px solid #eee9ff;border-radius:16px;padding:14px;margin:10px 0}
+input[type=text]{width:100%;max-width:360px;padding:12px;border:2px solid #d9d1fa;border-radius:12px;font-size:1rem}
+.feedback{font-weight:750;min-height:1.8em;margin-top:10px}.small{font-size:.92rem;color:#59647c}
+footer{text-align:center;padding:25px;color:#68718a}
+@media(max-width:480px){nav{position:static}nav button{flex:1 1 40%}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌈 Jom Kenali Diftong!</h1>
+  <p>Kit pembelajaran digital bunyi diftong <b>ai, au dan oi</b> — dengar, sebut, baca dan tulis.</p>
+</header>
+<nav aria-label="Menu utama">
+  <button onclick="show('home')">🏠 Utama</button>
+  <button onclick="show('kenali')">🔎 Kenali</button>
+  <button onclick="show('sebut')">🔊 Dengar & Sebut</button>
+  <button onclick="show('baca')">📖 Membaca</button>
+  <button onclick="show('tulis')">✏️ Menulis</button>
+  <button onclick="show('kuiz')">🎮 Kuiz</button>
+  <button onclick="show('guru')">👩‍🏫 Panduan Guru</button>
+</nav>
+<main>
+<section id="home" class="panel active">
+  <div class="intro"><h2>Selamat datang, adik-adik!</h2><p>Jom belajar bunyi diftong dengan cara yang menyeronokkan. Pilih aktiviti pada menu di atas. Minta bantuan guru jika perlu.</p></div>
+  <div class="grid">
+    <div class="tile"><div class="big">ai</div><b>pandai · sungai</b></div>
+    <div class="tile"><div class="big">au</div><b>pisau · pulau</b></div>
+    <div class="tile"><div class="big">oi</div><b>amboi · dodoi</b></div>
+  </div>
+  <p><b>Selepas belajar, adik-adik boleh:</b></p>
+  <ul><li>Mengenal diftong ai, au dan oi.</li><li>Mendengar dan menyebut perkataan dengan jelas.</li><li>Membaca perkataan dan ayat mudah.</li><li>Melengkapkan ejaan perkataan.</li></ul>
+  <button onclick="show('kenali')">Mula belajar ➜</button>
+</section>
+<section id="kenali" class="panel">
+  <h2>🔎 Kenali bunyi diftong</h2>
+  <p>Diftong ialah gabungan dua bunyi vokal yang disebut dalam satu suku kata. Dalam kit ini, kita belajar tiga diftong: <b>ai, au dan oi</b>.</p>
+  <div class="grid">
+    <div class="tile"><div class="big">ai</div><p class="word">pandai, sungai, pantai, kedai, petai</p></div>
+    <div class="tile"><div class="big">au</div><p class="word">pisau, pulau, hijau, kerbau, harimau</p></div>
+    <div class="tile"><div class="big">oi</div><p class="word">amboi, dodoi, sepoi, kaloi, boikot</p></div>
+  </div>
+  <p class="small">Nota guru: Bimbing kanak-kanak menyebut setiap perkataan dan mengenal pasti gabungan huruf diftong.</p>
+</section>
+<section id="sebut" class="panel">
+  <h2>🔊 Dengar dan sebut</h2>
+  <p>Pilih perkataan. Tekan butang “Dengar” dan ikut sebutan yang didengar.</p>
+  <div id="soundWords" class="grid"></div>
+  <p class="small">Audio menggunakan suara sintesis pada peranti. Sebutan mungkin berbeza mengikut pelayar dan tetapan suara.</p>
+</section>
+<section id="baca" class="panel">
+  <h2>📖 Jom membaca</h2>
+  <div class="card"><p class="word">Amin pandai membaca.</p><button onclick="speak('Amin pandai membaca')">🔊 Dengar ayat</button></div>
+  <div class="card"><p class="word">Kerbau itu ada di pulau.</p><button onclick="speak('Kerbau itu ada di pulau')">🔊 Dengar ayat</button></div>
+  <div class="card"><p class="word">Amboi, cantiknya bunga itu!</p><button onclick="speak('Amboi, cantiknya bunga itu')">🔊 Dengar ayat</button></div>
+  <p><b>Aktiviti:</b> Baca ayat dengan kuat. Kemudian sebut perkataan yang mengandungi diftong.</p>
+</section>
+<section id="tulis" class="panel">
+  <h2>✏️ Jom menulis</h2>
+  <p>Lengkapkan perkataan dengan diftong yang betul: <b>ai, au atau oi</b>.</p>
+  <div class="card"><label for="a1">1. p__dai</label><br><input id="a1" type="text" placeholder="Taip jawapan"></div>
+  <div class="card"><label for="a2">2. p__sau</label><br><input id="a2" type="text" placeholder="Taip jawapan"></div>
+  <div class="card"><label for="a3">3. amb__</label><br><input id="a3" type="text" placeholder="Taip jawapan"></div>
+  <button onclick="checkWriting()">Semak jawapan</button><div id="writeFeedback" class="feedback" aria-live="polite"></div>
+  <div class="card"><b>Cabaran bina ayat:</b><p>Tulis satu ayat menggunakan perkataan <i>sungai</i>, <i>hijau</i> atau <i>amboi</i>.</p><textarea id="sentence" rows="3" style="width:100%;max-width:520px;padding:12px;border:2px solid #d9d1fa;border-radius:12px;font:inherit" placeholder="Tulis ayat anda di sini..."></textarea></div>
+</section>
+<section id="kuiz" class="panel">
+  <h2>🎮 Cabaran kuiz diftong</h2>
+  <p id="question">Perkataan “sungai” mengandungi diftong yang mana?</p>
+  <div id="answers" class="grid">
+    <button onclick="answer('ai')">ai</button><button onclick="answer('au')">au</button><button onclick="answer('oi')">oi</button>
+  </div>
+  <div id="quizFeedback" class="feedback" aria-live="polite"></div>
+  <p>Markah: <b id="score">0</b> / 3</p>
+  <button onclick="nextQuestion()">Soalan seterusnya ➜</button>
+</section>
+<section id="guru" class="panel">
+  <h2>👩‍🏫 Panduan penggunaan</h2>
+  <ol><li>Buka laman web menggunakan laptop, tablet atau telefon.</li><li>Mulakan dengan menu “Kenali” untuk memperkenalkan ai, au dan oi.</li><li>Gunakan aktiviti “Dengar & Sebut” untuk latihan sebutan.</li><li>Bimbing kanak-kanak membaca ayat mudah.</li><li>Jalankan latihan menulis dan kuiz sebagai pengukuhan.</li><li>Berikan pujian dan bimbingan berdasarkan respons kanak-kanak.</li></ol>
+  <h3>Senarai semak penilaian guru</h3>
+  <label><input type="checkbox"> Mengenal ai, au dan oi.</label><br>
+  <label><input type="checkbox"> Menyebut contoh perkataan.</label><br>
+  <label><input type="checkbox"> Membaca perkataan dan ayat mudah.</label><br>
+  <label><input type="checkbox"> Melengkapkan ejaan perkataan.</label><br>
+  <label><input type="checkbox"> Membina ayat mudah.</label>
+  <p class="small">Guru boleh menggunakan senarai semak ini semasa atau selepas aktiviti.</p>
+</section>
+</main>
+<footer>Jom Kenali Diftong! · Kit pembelajaran digital</footer>
+<script>
+function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function speak(text){if(!('speechSynthesis' in window)){alert('Audio sintesis tidak disokong oleh pelayar ini.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='ms-MY';u.rate=.82;speechSynthesis.speak(u)}
+const words=['pandai','sungai','pantai','kedai','petai','pisau','pulau','hijau','kerbau','harimau','amboi','dodoi','sepoi','kaloi','boikot'];
+document.getElementById('soundWords').innerHTML=words.map(w=>`<div class="tile"><div class="word">${w}</div><button onclick="speak('${w}')">🔊 Dengar</button></div>`).join('');
+function checkWriting(){let vals=[a1.value.trim().toLowerCase(),a2.value.trim().toLowerCase(),a3.value.trim().toLowerCase()];let ok=[vals[0]==='pandai',vals[1]==='pisau',vals[2]==='amboi'].filter(Boolean).length;document.getElementById('writeFeedback').textContent=`${ok}/3 jawapan betul. ${ok===3?'Syabas! Semua jawapan tepat.':'Teruskan mencuba dengan bimbingan guru.'}`}
+const qs=[['Perkataan “sungai” mengandungi diftong yang mana?','ai'],['Perkataan “harimau” mengandungi diftong yang mana?','au'],['Perkataan “amboi” mengandungi diftong yang mana?','oi']];let qi=0,score=0,answered=false;
+function renderQ(){document.getElementById('question').textContent=qs[qi][0];document.getElementById('quizFeedback').textContent='';answered=false}
+function answer(v){if(answered)return;answered=true;if(v===qs[qi][1]){score++;document.getElementById('quizFeedback').textContent='Syabas! Jawapan betul.'}else{document.getElementById('quizFeedback').textContent='Belum tepat. Jawapan yang betul ialah '+qs[qi][1]+'.'}document.getElementById('score').textContent=score}
+function nextQuestion(){if(qi<qs.length-1){qi++;renderQ()}else{document.getElementById('question').textContent='Kuiz selesai! Markah anda: '+score+'/3.';document.getElementById('answers').style.display='none';document.getElementById('quizFeedback').textContent='Tahniah kerana mencuba!';}}
+</script>
+</body>
+</html>
